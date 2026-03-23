@@ -1,0 +1,45 @@
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+# Jana Mitra — Python Dependencies
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+# NO ChromaDB, NO hnswlib, NO faiss-cpu.
+# Every package here is pure Python or pre-compiled wheel.
+# None require C++ build tools.
+#
+# Install:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+#   pip install -r requirements.txt
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+# ── Web Framework ─────────────────────────────────
+fastapi==0.109.0
+uvicorn[standard]==0.27.0
+python-multipart==0.0.9
+
+# ── LLM APIs ─────────────────────────────────────
+google-generativeai==0.5.0
+groq==0.5.0
+
+# ── Vector Store (pure Python, NO C++ needed) ────
+qdrant-client==1.8.0
+
+# ── Embeddings (runs on CPU, no compilation) ─────
+sentence-transformers==2.7.0
+
+# ── PDF Processing (pre-compiled wheel) ──────────
+pymupdf==1.24.0
+
+# ── Web Scraping ──────────────────────────────────
+requests==2.31.0
+beautifulsoup4==4.12.3
+lxml==5.1.0
+
+# ── Data and Utilities ────────────────────────────
+python-dotenv==1.0.1
+pydantic==2.6.0
+pydantic-settings>=2.1.0
+aiohttp==3.9.3
+httpx==0.27.0
+tenacity>=8.2.0
+
+# ── Background Jobs ──────────────────────────────
+apscheduler>=3.10.0
