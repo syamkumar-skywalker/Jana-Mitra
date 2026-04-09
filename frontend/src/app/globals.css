@@ -1,0 +1,571 @@
+@import "tailwindcss";
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   JANA MITRA — Dual Theme Design System
+   Theme: kerala (God's Own Country) | betelgeuse (Pure Apple)
+   Mode:  dark | light
+   Fonts loaded via <link> in layout.js
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+/* ══════════════════════════════════════════════════════════════
+   THEME 1: KERALA — Apple × God's Own Country
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── Kerala Dark ──────────────────────────────────────────── */
+[data-theme="kerala"][data-mode="dark"] {
+  --bg-primary: #0d0b09;
+  --bg-secondary: #1a1410;
+  --bg-tertiary: #2a2018;
+  --bg-elevated: #332a1f;
+
+  --accent-primary: #c8a951;
+  --accent-bright: #d4b96a;
+  --accent-dim: #a08535;
+  --accent-glow: rgba(200, 169, 81, 0.15);
+
+  --scheme-primary: #0d9488;
+  --scheme-bright: #14b8a6;
+  --scheme-glow: rgba(13, 148, 136, 0.15);
+
+  --text-primary: #f5f0e8;
+  --text-secondary: #c4b89a;
+  --text-tertiary: #8a7e66;
+  --text-inverse: #0d0b09;
+
+  --glass-bg: rgba(42, 32, 24, 0.65);
+  --glass-border: rgba(200, 169, 81, 0.12);
+  --glass-hover: rgba(200, 169, 81, 0.08);
+
+  --user-bubble-bg: linear-gradient(135deg, rgba(200, 169, 81, 0.18), rgba(200, 169, 81, 0.08));
+  --user-bubble-border: rgba(200, 169, 81, 0.25);
+  --assistant-border-left: #c8a951;
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.6);
+  --shadow-accent: 0 0 20px rgba(200, 169, 81, 0.15);
+
+  --header-bg: linear-gradient(180deg, rgba(13, 11, 9, 0.95), rgba(26, 20, 16, 0.9));
+  --input-gradient: linear-gradient(180deg, rgba(13, 11, 9, 0), rgba(13, 11, 9, 0.95) 30%);
+
+  --pattern-color: rgba(200, 169, 81, 0.3);
+  --pattern-opacity: 0.03;
+}
+
+/* ── Kerala Light ─────────────────────────────────────────── */
+[data-theme="kerala"][data-mode="light"] {
+  --bg-primary: #faf6ee;
+  --bg-secondary: #f3ece0;
+  --bg-tertiary: #eae0cc;
+  --bg-elevated: #fff8ec;
+
+  --accent-primary: #9a7b2e;
+  --accent-bright: #b8922f;
+  --accent-dim: #7d6324;
+  --accent-glow: rgba(154, 123, 46, 0.12);
+
+  --scheme-primary: #0a7a70;
+  --scheme-bright: #0d9488;
+  --scheme-glow: rgba(10, 122, 112, 0.1);
+
+  --text-primary: #1a1410;
+  --text-secondary: #5c4e38;
+  --text-tertiary: #8a7e66;
+  --text-inverse: #faf6ee;
+
+  --glass-bg: rgba(255, 248, 236, 0.75);
+  --glass-border: rgba(154, 123, 46, 0.15);
+  --glass-hover: rgba(154, 123, 46, 0.06);
+
+  --user-bubble-bg: linear-gradient(135deg, rgba(154, 123, 46, 0.1), rgba(154, 123, 46, 0.05));
+  --user-bubble-border: rgba(154, 123, 46, 0.2);
+  --assistant-border-left: #9a7b2e;
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.12);
+  --shadow-accent: 0 0 20px rgba(154, 123, 46, 0.1);
+
+  --header-bg: linear-gradient(180deg, rgba(250, 246, 238, 0.95), rgba(243, 236, 224, 0.9));
+  --input-gradient: linear-gradient(180deg, rgba(250, 246, 238, 0), rgba(250, 246, 238, 0.95) 30%);
+
+  --pattern-color: rgba(154, 123, 46, 0.2);
+  --pattern-opacity: 0.04;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   THEME 2: BETELGEUSE — Pure Apple Liquid Glass
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── Betelgeuse Dark ──────────────────────────────────────── */
+[data-theme="betelgeuse"][data-mode="dark"] {
+  --bg-primary: #000000;
+  --bg-secondary: #0a0a0a;
+  --bg-tertiary: #161616;
+  --bg-elevated: #1c1c1e;
+
+  --accent-primary: #0a84ff;
+  --accent-bright: #409cff;
+  --accent-dim: #0066cc;
+  --accent-glow: rgba(10, 132, 255, 0.15);
+
+  --scheme-primary: #30d158;
+  --scheme-bright: #4bde6e;
+  --scheme-glow: rgba(48, 209, 88, 0.12);
+
+  --text-primary: #f5f5f7;
+  --text-secondary: #a1a1a6;
+  --text-tertiary: #636366;
+  --text-inverse: #000000;
+
+  --glass-bg: rgba(28, 28, 30, 0.65);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-hover: rgba(255, 255, 255, 0.05);
+
+  --user-bubble-bg: linear-gradient(135deg, rgba(10, 132, 255, 0.2), rgba(10, 132, 255, 0.08));
+  --user-bubble-border: rgba(10, 132, 255, 0.3);
+  --assistant-border-left: #0a84ff;
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.7);
+  --shadow-accent: 0 0 20px rgba(10, 132, 255, 0.15);
+
+  --header-bg: linear-gradient(180deg, rgba(0, 0, 0, 0.95), rgba(10, 10, 10, 0.9));
+  --input-gradient: linear-gradient(180deg, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.95) 30%);
+
+  --pattern-color: rgba(255, 255, 255, 0.05);
+  --pattern-opacity: 0;
+}
+
+/* ── Betelgeuse Light ─────────────────────────────────────── */
+[data-theme="betelgeuse"][data-mode="light"] {
+  --bg-primary: #ffffff;
+  --bg-secondary: #f5f5f7;
+  --bg-tertiary: #e8e8ed;
+  --bg-elevated: #ffffff;
+
+  --accent-primary: #007aff;
+  --accent-bright: #2e90fa;
+  --accent-dim: #0062cc;
+  --accent-glow: rgba(0, 122, 255, 0.1);
+
+  --scheme-primary: #28a745;
+  --scheme-bright: #34c759;
+  --scheme-glow: rgba(52, 199, 89, 0.1);
+
+  --text-primary: #1d1d1f;
+  --text-secondary: #6e6e73;
+  --text-tertiary: #aeaeb2;
+  --text-inverse: #ffffff;
+
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-border: rgba(0, 0, 0, 0.06);
+  --glass-hover: rgba(0, 0, 0, 0.03);
+
+  --user-bubble-bg: linear-gradient(135deg, rgba(0, 122, 255, 0.1), rgba(0, 122, 255, 0.04));
+  --user-bubble-border: rgba(0, 122, 255, 0.2);
+  --assistant-border-left: #007aff;
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.1);
+  --shadow-accent: 0 0 16px rgba(0, 122, 255, 0.08);
+
+  --header-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(245, 245, 247, 0.9));
+  --input-gradient: linear-gradient(180deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.95) 30%);
+
+  --pattern-color: rgba(0, 0, 0, 0.03);
+  --pattern-opacity: 0;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   SHARED TOKENS (same across all themes)
+   ══════════════════════════════════════════════════════════════ */
+
+:root {
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-full: 9999px;
+
+  --font-en: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+  --font-ml: 'Noto Sans Malayalam', 'Inter', sans-serif;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --success: #10b981;
+  --warning: #f59e0b;
+  --error: #ef4444;
+}
+
+/* Betelgeuse uses only Inter (Apple font) */
+[data-theme="betelgeuse"] {
+  --font-ml: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   BASE RESET
+   ══════════════════════════════════════════════════════════════ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-ml);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100dvh;
+  overflow-x: hidden;
+  line-height: 1.6;
+  transition: background 0.4s ease, color 0.3s ease;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   SCROLLBAR
+   ══════════════════════════════════════════════════════════════ */
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--bg-elevated);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-dim);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   GLASS EFFECTS
+   ══════════════════════════════════════════════════════════════ */
+
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px) saturate(1.3);
+  -webkit-backdrop-filter: blur(20px) saturate(1.3);
+  border: 1px solid var(--glass-border);
+}
+
+/* Betelgeuse gets stronger liquid glass blur */
+[data-theme="betelgeuse"] .glass,
+[data-theme="betelgeuse"] .glass-gold {
+  backdrop-filter: blur(40px) saturate(1.8);
+  -webkit-backdrop-filter: blur(40px) saturate(1.8);
+}
+
+.glass-gold {
+  background: linear-gradient(135deg,
+      var(--glass-bg),
+      var(--accent-glow));
+  backdrop-filter: blur(24px) saturate(1.4);
+  -webkit-backdrop-filter: blur(24px) saturate(1.4);
+  border: 1px solid var(--glass-border);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   KERALA BACKGROUND PATTERN (only for Kerala theme)
+   ══════════════════════════════════════════════════════════════ */
+
+.theme-bg {
+  position: relative;
+}
+
+[data-theme="kerala"] .theme-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: var(--pattern-opacity);
+  background-image: repeating-linear-gradient(0deg,
+      transparent, transparent 40px,
+      var(--pattern-color) 40px, var(--pattern-color) 41px),
+    repeating-linear-gradient(90deg,
+      transparent, transparent 40px,
+      var(--pattern-color) 40px, var(--pattern-color) 41px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   GRADIENTS & TEXT EFFECTS
+   ══════════════════════════════════════════════════════════════ */
+
+.text-gradient-accent {
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-bright));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   ANIMATIONS
+   ══════════════════════════════════════════════════════════════ */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideRight {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulse-accent {
+
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 var(--accent-glow);
+  }
+
+  50% {
+    box-shadow: 0 0 0 12px transparent;
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes typing-dot {
+
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+
+  30% {
+    transform: translateY(-6px);
+    opacity: 1;
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s var(--ease-out) forwards;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.5s var(--ease-out) forwards;
+}
+
+.animate-slide-right {
+  animation: slideRight 0.4s var(--ease-out) forwards;
+}
+
+.animate-pulse-accent {
+  animation: pulse-accent 2s ease-in-out infinite;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   TYPING INDICATOR
+   ══════════════════════════════════════════════════════════════ */
+
+.typing-indicator {
+  display: flex;
+  gap: 4px;
+  padding: 4px 0;
+}
+
+.typing-indicator span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-primary);
+  animation: typing-dot 1.2s ease-in-out infinite;
+}
+
+.typing-indicator span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.typing-indicator span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   SHIMMER LOADING
+   ══════════════════════════════════════════════════════════════ */
+
+.shimmer {
+  background: linear-gradient(90deg, var(--bg-tertiary) 25%, var(--bg-elevated) 50%, var(--bg-tertiary) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+  border-radius: var(--radius-md);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   MARKDOWN CONTENT
+   ══════════════════════════════════════════════════════════════ */
+
+.markdown-content ul,
+.markdown-content ol {
+  margin: 6px 0;
+  padding-left: 20px;
+}
+
+.markdown-content li {
+  margin-bottom: 4px;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   UTILITIES
+   ══════════════════════════════════════════════════════════════ */
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   ACCESSIBILITY OVERRIDES
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── High Contrast ────────────────────────────────────────── */
+[data-contrast="high"] {
+  --text-primary: #ffffff !important;
+  --text-secondary: #e0e0e0 !important;
+  --text-tertiary: #bbbbbb !important;
+  --glass-border: rgba(255, 255, 255, 0.25) !important;
+}
+
+[data-contrast="high"][data-mode="light"] {
+  --text-primary: #000000 !important;
+  --text-secondary: #222222 !important;
+  --text-tertiary: #555555 !important;
+  --glass-border: rgba(0, 0, 0, 0.3) !important;
+}
+
+/* ── Reduced Motion ───────────────────────────────────────── */
+[data-motion="reduced"] *,
+[data-motion="reduced"] *::before,
+[data-motion="reduced"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+/* ── Large Touch Targets ──────────────────────────────────── */
+[data-targets="large"] button,
+[data-targets="large"] a,
+[data-targets="large"] input,
+[data-targets="large"] select,
+[data-targets="large"] textarea {
+  min-height: 52px !important;
+  min-width: 52px !important;
+  font-size: 1.05em !important;
+}
+
+[data-targets="large"] .typing-indicator span {
+  min-height: auto !important;
+  min-width: auto !important;
+}
+
+/* ── Focus Visible ────────────────────────────────────────── */
+*:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   DEFAULT THEME (fallback before JS loads)
+   ══════════════════════════════════════════════════════════════ */
+
+:root {
+  --bg-primary: #0d0b09;
+  --bg-secondary: #1a1410;
+  --bg-tertiary: #2a2018;
+  --bg-elevated: #332a1f;
+  --accent-primary: #c8a951;
+  --accent-bright: #d4b96a;
+  --accent-dim: #a08535;
+  --accent-glow: rgba(200, 169, 81, 0.15);
+  --scheme-primary: #0d9488;
+  --scheme-bright: #14b8a6;
+  --scheme-glow: rgba(13, 148, 136, 0.15);
+  --text-primary: #f5f0e8;
+  --text-secondary: #c4b89a;
+  --text-tertiary: #8a7e66;
+  --text-inverse: #0d0b09;
+  --glass-bg: rgba(42, 32, 24, 0.65);
+  --glass-border: rgba(200, 169, 81, 0.12);
+  --glass-hover: rgba(200, 169, 81, 0.08);
+  --user-bubble-bg: linear-gradient(135deg, rgba(200, 169, 81, 0.18), rgba(200, 169, 81, 0.08));
+  --user-bubble-border: rgba(200, 169, 81, 0.25);
+  --assistant-border-left: #c8a951;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.6);
+  --shadow-accent: 0 0 20px rgba(200, 169, 81, 0.15);
+  --header-bg: linear-gradient(180deg, rgba(13, 11, 9, 0.95), rgba(26, 20, 16, 0.9));
+  --input-gradient: linear-gradient(180deg, rgba(13, 11, 9, 0), rgba(13, 11, 9, 0.95) 30%);
+  --pattern-color: rgba(200, 169, 81, 0.3);
+  --pattern-opacity: 0.03;
+}
