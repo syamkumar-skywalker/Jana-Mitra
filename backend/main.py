@@ -105,6 +105,12 @@ app.add_middleware(
 )
 
 
+@app.get("/")
+async def root():
+    """Root redirect / health summary."""
+    return {"message": "Jana Mitra API is running. See /docs for Swagger UI."}
+
+
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 # POST /api/chat — Main chat endpoint
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

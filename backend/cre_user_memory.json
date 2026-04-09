@@ -1,0 +1,17 @@
+{
+  "default": {
+    "session_id": "default",
+    "stable_attributes": {
+      "business": {
+        "sector": "handicraft",
+        "product": "Kerala dolls",
+        "revenue": "20 lakhs"
+      },
+      "expansion": {
+        "goals": "expand business"
+      }
+    },
+    "preferences": {},
+    "last_updated": 1774284784.552618
+  }
+}

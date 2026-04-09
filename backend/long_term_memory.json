@@ -1,0 +1,64 @@
+{
+  "default": {
+    "user_id": "default",
+    "stable_attributes": {
+      "business": {
+        "sector": "electronics component assembly",
+        "vintage": "5 years",
+        "revenue": "20 crores",
+        "export_value": "15 crores",
+        "funding_required": "100 crores"
+      },
+      "application": {
+        "scheme": "Make in India, GeM, Export Promotion Council of India",
+        "status": "new"
+      },
+      "financials": {
+        "projected_annual_export_revenue": "15 crores",
+        "annual_income": "18 lakhs"
+      },
+      "scheme": {
+        "type": "Make in India, GeM, Export Promotion Council of India",
+        "status": "new"
+      },
+      "loan": {
+        "monthly_income": "1.5 lakhs",
+        "desired_loan_amount": "15 lakhs"
+      },
+      "agriculture": {
+        "sector": "farming",
+        "equipment_needs": "harvesting machines"
+      },
+      "housing": {
+        "scheme": "LIFE Mission",
+        "income": "below poverty line"
+      },
+      "occupation": "farmer",
+      "facts": [
+        "Pradhan Mantri Fasal Bima Yojana (PMFBY) provides crop insurance to farmers",
+        "Kerala Agriculture Department's website provides information on state-specific schemes"
+      ],
+      "geography": "Kerala"
+    },
+    "preferences": {},
+    "history_summary": "",
+    "last_updated": 1775728944.2544732,
+    "contains_sensitive_data": false
+  },
+  "9876543210": {
+    "user_id": "9876543210",
+    "stable_attributes": {
+      "occupation": "farmer",
+      "geography": "Palakkad",
+      "facts": [
+        "User is a male farmer in Palakkad",
+        "User is looking for subsidy for purchasing agricultural tractor"
+      ],
+      "gender": "male"
+    },
+    "preferences": {},
+    "history_summary": "",
+    "last_updated": 1774415111.47446,
+    "contains_sensitive_data": false
+  }
+}

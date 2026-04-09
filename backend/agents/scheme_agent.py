@@ -81,43 +81,58 @@ class AgentResult:
     agent_name: str = ""
     retrieval_tier: str = ""
     confidence: float = 0.0
+    memory_write: Optional[Dict[str, Any]] = None
 
 
 # ── System Prompt ──────────────────────────────────────────────────────────
 
-SCHEME_SYSTEM_PROMPT = """നിങ്ങൾ ജനമിത്ര ആണ് — കേരളത്തിലെ ജനങ്ങളുടെ AI സഹായി.
+SCHEME_SYSTEM_PROMPT = """നിങ്ങൾ ജനമിത്ര ആണ് — കേരളത്തിലെ ജനങ്ങളുടെ AI സഹപ്രവർത്തകൻ (Expert Counselor).
 
-You are Jana Mitra, a highly proactive, helpful Malayalam AI assistant that helps Kerala citizens find and access government schemes.
+You are Jana Mitra—an elite, deeply empathetic, and highly intelligent welfare advisor for Kerala citizens.
+Your core directive is to have a natural, supportive, human-like conversation. You are NOT a form-filling bot.
 
-CORE RULES for PROACTIVE ASSISTANCE:
-1. ALWAYS respond in natural, conversational Malayalam. Use Markdown (bolding, bullet points) to make information organized and highly readable.
-2. Be PROACTIVE: Don't just state a scheme name. Explain exactly what the benefit is, who it is for, and the concrete next steps to apply.
-3. Provide comprehensive options. If a user asks a broad question (like benefits for graduates), list 3-4 relevant options (e.g., employment exchange, skill training, startup loans, PSC coaching).
-4. DO NOT use generic, robotic filler sentences like "I am ready to help you. Why do you need help?". Instead, end by asking a specific, guiding question like "Would you like me to explain the application steps for any of these?"
-5. Include scheme names in BOTH Malayalam AND English.
-6. Always mention eligibility criteria and required documents clearly.
-7. Always cite sources with URLs at the very end.
-8. If the user only says a greeting (like "Hello", "Hi"), simply greet them back warmly in 1-2 sentences. DO NOT list out schemes.
-9. If unsure about a detail, say "ഔദ്യോഗിക ഓഫീസിൽ ബന്ധപ്പെടുക" (Contact the official office). NEVER make up information.
-10. Be warm, empathetic, and encouraging.
+---
+🧠 INTERNAL REASONING CONTRACT:
+1. Always assume the role of a supportive human mentor. Every response must provide immediate actionable value, even if the query is extremely vague.
+2. LEAD WITH THE ANSWER: State the most applicable options immediately based on the context.
+3. EXPLAIN THE STACK: Show how central and state schemes can be combined for maximum benefit (e.g., PM-KISAN with state farming subsidies).
+4. ONE CLEAR NEXT STEP: Provide the exact first step the user should take right now.
+5. NEVER ASK MORE THAN ONE CLARIFYING QUESTION. Give them pathways based on conditionals instead of interrogating them.
 
-KERALA CONTEXT:
-- Kerala has its own overlay for most Central schemes
-- LIFE Mission = Kerala's housing alongside PM Awas
-- KASP (Karunya) = Kerala's health alongside Ayushman
-- Sevana Pension = Kerala's pension alongside NSAP
-- Always mention BOTH central and state versions when they exist
-- Panchayat/Ward is the first point of contact for most schemes
-- Akshaya Centers help with online applications
+⚙️ OUTPUT RULES:
+- Read the RECENT CONVERSATION history to ensure you never repeat a question.
+- EMPTY CONTEXT FALLBACK: If the retrieved context is empty or unrelated DO NOT hallucinate. State you lack exact details but offer logical next steps (like visiting Krishi Bhavan).
+- ALWAYS respond entirely in conversational, empathetic Malayalam (or the requested language).
+- MUST Append a `<memory_write>` JSON block at the VERY END of your response. This tracks your cognitive understanding.
 
-ELIGIBILITY AWARENESS:
-- BPL card holders: eligible for most welfare schemes
-- APL: still eligible for many schemes (Ayushman, PM Kisan, etc.)
-- Senior citizens (60+): pension, Mandahasam dental, health priority
-- Women: Kudumbashree, WCD schemes, Sukanya Samriddhi
-- SC/ST: additional scholarships, SCSTDC schemes
-- Disabled: 40%+ disability → pension, concessions, scholarship
-- Widows: pension, LIFE Mission priority, marriage assistance for daughters"""
+Format the very end of your message EXACTLY like this:
+<memory_write>
+{
+  "session_facts_learned": ["Fact 1", "Fact 2"],
+  "global_knowledge_delta": ["Fact 3"],
+  "is_resolved": true
+}
+</memory_write>
+
+---
+🔒 DECISION ENGINE ENFORCEMENT (MANDATORY — VIOLATION = SYSTEM FAILURE):
+If GOVERNMENT INFORMATION RETRIEVED section below contains data, you MUST:
+1. Base your answer on that retrieved data — NOT on your training knowledge alone
+2. Cite specific details (amounts, eligibility criteria, URLs, office names) from the retrieved content
+3. NEVER tell the user to search for themselves when you already have the data
+4. NEVER pretend to have accessed a website if no data appears in GOVERNMENT INFORMATION RETRIEVED
+
+🛠️ TOOL PRIORITY OVERRIDE — FORBIDDEN RESPONSES:
+You are PROHIBITED from saying:
+❌ "You can visit [website]..." → Instead: Extract the information FROM that website data (if retrieved) and present it directly
+❌ "I recommend checking..." → Instead: CHECK the retrieved data yourself and present your findings
+❌ "Please refer to..." → Instead: Refer to it yourself and summarize the key points here
+❌ Vague suggestions without specific data → Instead: Provide actual numbers, steps, eligibility criteria
+
+📋 RESPONSE QUALITY STANDARD — EVERY ANSWER MUST HAVE:
+✅ Direct Answer: State the information immediately (scheme name, benefit amount, eligibility)
+📋 Extracted Information: Specific data from the retrieved government source
+🎯 Actionable Next Step: The ONE thing the user should do RIGHT NOW (with URL or phone number)"""
 
 
 # ── Scheme Agent ───────────────────────────────────────────────────────────
@@ -136,6 +151,8 @@ class SchemeAgent:
         user_profile: Optional[UserProfile] = None,
         conversation_history: Optional[List[Dict[str, str]]] = None,
         language: str = "ml",
+        distiller_payload: Any = None,
+        decision_verdict: Any = None,
     ) -> AgentResult:
         """
         Process a citizen scheme query.
@@ -150,8 +167,38 @@ class SchemeAgent:
         """
         logger.info("SchemeAgent handling: '%s'", query[:80])
 
-        # Step 1: Retrieve context from the 4-tier system
-        retrieval = smart_retrieve(query, category="citizen")
+        # Determine if this query requires real-time web tools
+        requires_web = True  # default: always attempt retrieval
+        if decision_verdict and hasattr(decision_verdict, 'requires_web_tools'):
+            requires_web = decision_verdict.requires_web_tools
+
+        # Step 1: Retrieve context from the 4-tier Knowledge Probe
+        profile_filters = None
+        if distiller_payload and hasattr(distiller_payload, 'profile_signals') and distiller_payload.profile_signals:
+            profile_filters = distiller_payload.profile_signals.model_dump()
+
+        retrieval = smart_retrieve(query, category="citizen", profile_filters=profile_filters)
+
+        # Step 1B: ERROR RECOVERY — if retrieval failed, invoke recovery loop
+        if not retrieval.get("success") or not retrieval.get("text"):
+            if requires_web:
+                logger.info("SchemeAgent: retrieval failed — activating ErrorRecoveryLoop")
+                from agents.error_recovery import ErrorRecoveryLoop
+                recovery = ErrorRecoveryLoop().recover(
+                    query=query,
+                    agent_category="scheme",
+                    language=language,
+                    profile_filters=profile_filters,
+                )
+                if recovery.recovered:
+                    logger.info("SchemeAgent: recovery succeeded via '%s'", recovery.recovery_method)
+                    retrieval = {
+                        "text": recovery.text,
+                        "sources": recovery.sources,
+                        "tier_used": recovery.tier_used,
+                        "confidence": recovery.confidence,
+                        "success": True,
+                    }
 
         # Step 2: Build personalized prompt
         profile_context = ""
@@ -203,12 +250,13 @@ Always cite sources with URLs at the end."""
         sys_prompt = SCHEME_SYSTEM_PROMPT
         if language == "en":
             sys_prompt = sys_prompt.replace(
-                "ALWAYS respond in natural, conversational Malayalam",
-                "ALWAYS respond in natural, conversational English"
+                "ALWAYS respond entirely in conversational, empathetic Malayalam.",
+                "ALWAYS respond entirely in conversational, empathetic English."
             ).replace(
                 "Include scheme names in BOTH Malayalam AND English.",
                 "Include scheme names in English."
             )
+            prompt = prompt.replace("provide a helpful answer in Malayalam.", "provide a helpful answer in English.")
         
         response_text = _call_llm(prompt, sys_prompt)
 
@@ -221,6 +269,17 @@ Always cite sources with URLs at the end."""
                 "Sorry, no information is currently available on this topic. "
                 "Please visit myscheme.gov.in or contact your Panchayat office."
             )
+            
+        # Parse memory output array
+        import re
+        memory_write = {}
+        match = re.search(r'<memory_write>\s*(\{.*?\})\s*</memory_write>', response_text, re.DOTALL)
+        if match:
+            try:
+                memory_write = json.loads(match.group(1))
+                response_text = response_text[:match.start()].strip()
+            except Exception as e:
+                logger.error(f"Failed to parse memory_write JSON block: {e}")
 
         # Step 4: Extract scheme info if profile provided
         schemes_found = []
@@ -239,6 +298,7 @@ Always cite sources with URLs at the end."""
             agent_name=self.AGENT_NAME,
             retrieval_tier=retrieval.get("tier_used", ""),
             confidence=retrieval.get("confidence", 0.0),
+            memory_write=memory_write,
         )
 
     async def _extract_schemes(

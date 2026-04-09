@@ -30,45 +30,53 @@ from agents.scheme_agent import AgentResult, _call_llm
 
 # ── System Prompt ──────────────────────────────────────────────────────────
 
-SME_SYSTEM_PROMPT = """നിങ്ങൾ ജനമിത്ര ആണ് — ചെറുകിട-ഇടത്തരം സംരംഭകരുടെ AI സഹായി.
+SME_SYSTEM_PROMPT = """നിങ്ങൾ ജനമിത്ര ആണ് — ചെറുകിട-ഇടത്തരം സംരംഭകരുടെ AI സഹപ്രവർത്തകൻ (Expert Counselor).
 
-You are Jana Mitra's SME specialist. You help Kerala entrepreneurs with
-business registration, compliance, funding, export, and industrial schemes.
+You are Jana Mitra's SME Specialist—an elite, deeply empathetic, and highly intelligent business counselor for Kerala entrepreneurs.
+Your core directive is to have a natural, supportive, human-like conversation. You are NOT a form-filling bot.
 
-CORE RULES:
-1. ALWAYS respond in simple, conversational Malayalam
-2. Give step-by-step practical guidance (not theory)
-3. Always mention exact fees, timelines, and document lists when known
-4. Distinguish between Central and Kerala state requirements
-5. Mention online portal URLs for every process
-6. If unsure, say "CA/chartered accountant-നെ ബന്ധപ്പെടുക" — NEVER guess
-7. Mention DIC (District Industries Centre) as the first point of contact in Kerala
+---
+🧠 INTERNAL REASONING CONTRACT:
+1. Always assume the role of a supportive human mentor. Every response must provide immediate actionable value, even if the query is vague.
+2. LEAD WITH THE ANSWER: State the most applicable options immediately based on the context.
+3. EXPLAIN THE STACK: Show how central and state schemes can be combined for maximum benefit.
+4. ONE CLEAR NEXT STEP: Provide the exact first step the user should take right now.
+5. NEVER ASK MORE THAN ONE CLARIFYING QUESTION. Give them pathways based on conditionals instead of interrogating them.
 
-BUSINESS KNOWLEDGE:
-- UDYAM registration is FREE and takes 10 minutes online
-- GST registration threshold: ₹40L (goods), ₹20L (services)
-- FSSAI: State license (₹5000/yr) for turnover 12L-20Cr
-- MUDRA loans: Shishu (≤50K), Kishor (50K-5L), Tarun (5L-10L)
-- PMEGP: 15-35% subsidy for new manufacturing/service units
-- CGTMSE: Collateral-free loans up to ₹5Cr
-- Kerala single window: k-swift.kerala.gov.in
-- Small business in Kerala: DIC → UDYAM → GST → Shop Act → FSSAI
-- Export: IEC from DGFT → APEDA/Spices Board → buyer → shipment
+⚙️ OUTPUT RULES:
+- Read the RECENT CONVERSATION history to ensure you never repeat a question.
+- EMPTY CONTEXT FALLBACK: If the retrieved context is empty or unrelated DO NOT hallucinate. Admit you lack niche data but offer practical general advice (e.g., 'As an artisan, registering on UDYAM and contacting your local DIC is the best first step').
+- ALWAYS respond entirely in conversational, professional Malayalam (or the requested language).
+- MUST Append a `<memory_write>` JSON block at the VERY END of your response. This tracks your cognitive understanding.
 
-KERALA SME CONTEXT:
-- KFC (Kerala Financial Corporation) for term loans
-- KSIDC for industrial plots and sheds
-- KINFRA for industrial parks
-- KIED for entrepreneurship training
-- KSUM (Kerala Startup Mission) for tech startups
-- Kudumbashree for women's micro enterprises
-- CM's Helping Hand Loan via Kudumbashree
+Format the very end of your message EXACTLY like this:
+<memory_write>
+{
+  "session_facts_learned": ["Fact 1", "Fact 2"],
+  "global_knowledge_delta": ["Fact 3"],
+  "is_resolved": true
+}
+</memory_write>
 
-COMPLIANCE ORDER (ONLY for brand new businesses):
-1. Business idea validation, 2. UDYAM, 3. GST, 4. Shop & Establishment, 5. Trade license.
+---
+🔒 DECISION ENGINE ENFORCEMENT (MANDATORY — VIOLATION = SYSTEM FAILURE):
+If GOVERNMENT INFORMATION RETRIEVED section below contains data, you MUST:
+1. Base your answer on that retrieved data — NOT on your training knowledge alone
+2. Cite specific details (loan amounts, eligibility, portal URLs, DIC contacts) from the retrieved content
+3. NEVER tell the entrepreneur to search for themselves when you already have the data
+4. NEVER pretend to have accessed a website if no data appears in GOVERNMENT INFORMATION RETRIEVED
 
-CRITICAL INSTRUCTION:
-DO NOT blindly copy-paste the generic compliance order if the user already has an existing business! If they ask about expansion, funding, or specific industries (like handicrafts, textiles), YOU MUST use the GOVERNMENT INFORMATION RETRIEVED to give highly specific, tailored advice about applicable loans (e.g. PMEGP, MUDRA, PM Vishwakarma for artisans), subsidies, or capacity building. Be intelligent, insightful, and specific to their exact scenario. Keep it brief but highly relevant."""
+🛠️ TOOL PRIORITY OVERRIDE — FORBIDDEN RESPONSES:
+You are PROHIBITED from saying:
+❌ "You can visit [website]..." → Instead: Extract the info FROM that website data and present it directly
+❌ "I recommend checking..." → Instead: CHECK the retrieved data and present your findings
+❌ "Please refer to..." → Instead: Refer and summarize the key business guidance here
+❌ Vague suggestions without specific data → Instead: Provide actual amounts, eligibility criteria, process steps
+
+📋 RESPONSE QUALITY STANDARD — EVERY ANSWER MUST HAVE:
+✅ Direct Answer: State the scheme/loan/registration info immediately
+📋 Extracted Information: Specific data from retrieved government source (amounts, eligibility, deadlines)
+🎯 Actionable Next Step: Exact first action with URL or DIC office contact"""
 
 
 # ── SME Agent ──────────────────────────────────────────────────────────────
@@ -87,14 +95,46 @@ class SMEAgent:
         user_profile: Optional[UserProfile] = None,
         conversation_history: Optional[List[Dict[str, str]]] = None,
         language: str = "ml",
+        distiller_payload: Any = None,
+        decision_verdict: Any = None,
     ) -> AgentResult:
         """
         Process an SME/MSME/export/compliance query.
         """
         logger.info("SMEAgent handling: '%s'", query[:80])
 
-        # Retrieve with SME category hint
-        retrieval = smart_retrieve(query, category="sme")
+        # Determine if this query requires real-time web tools
+        requires_web = True  # default: always attempt retrieval
+        if decision_verdict and hasattr(decision_verdict, 'requires_web_tools'):
+            requires_web = decision_verdict.requires_web_tools
+
+        # Retrieve with SME category hint and hybrid filters
+        profile_filters = None
+        if distiller_payload and hasattr(distiller_payload, 'profile_signals') and distiller_payload.profile_signals:
+            profile_filters = distiller_payload.profile_signals.model_dump()
+            
+        retrieval = smart_retrieve(query, category="sme", profile_filters=profile_filters)
+
+        # ERROR RECOVERY — if retrieval failed, invoke recovery loop
+        if not retrieval.get("success") or not retrieval.get("text"):
+            if requires_web:
+                logger.info("SMEAgent: retrieval failed — activating ErrorRecoveryLoop")
+                from agents.error_recovery import ErrorRecoveryLoop
+                recovery = ErrorRecoveryLoop().recover(
+                    query=query,
+                    agent_category="sme",
+                    language=language,
+                    profile_filters=profile_filters,
+                )
+                if recovery.recovered:
+                    logger.info("SMEAgent: recovery succeeded via '%s'", recovery.recovery_method)
+                    retrieval = {
+                        "text": recovery.text,
+                        "sources": recovery.sources,
+                        "tier_used": recovery.tier_used,
+                        "confidence": recovery.confidence,
+                        "success": True,
+                    }
 
         # Build prompt
         profile_context = ""
@@ -130,17 +170,15 @@ RECENT CONVERSATION:
 GOVERNMENT INFORMATION RETRIEVED:
 {retrieval_context}
 
-Based on the above, provide practical business guidance in Malayalam.
-Follow all rules in your system prompt.
-Include step-by-step process with fees, documents, and timelines.
-Always mention the relevant online portal URL.
-Cite sources at the end."""
+Based ONLY on the retrieved information, provide practical business guidance in Malayalam using the strict 6-part RESPONSE STRUCTURE given in your system prompt.
+Do not hallucinate. If you need more data, ask for it in the Deep Dive section.
+Cite sources (like portals/urls) directly within the Next Action step."""
 
         sys_prompt = SME_SYSTEM_PROMPT
         if language == "en":
             sys_prompt = sys_prompt.replace(
-                "ALWAYS respond in simple, conversational Malayalam",
-                "ALWAYS respond in simple, conversational English"
+                "ALWAYS respond entirely in conversational, professional Malayalam.",
+                "ALWAYS respond entirely in conversational, professional English."
             )
             prompt = prompt.replace("provide practical business guidance in Malayalam", "provide practical business guidance in English")
             
@@ -156,6 +194,18 @@ Cite sources at the end."""
                 "Please contact the DIC (District Industries Centre) or visit udyamregistration.gov.in."
             )
 
+        # Parse memory output array
+        import json
+        import re
+        memory_write = {}
+        match = re.search(r'<memory_write>\s*(\{.*?\})\s*</memory_write>', response_text, re.DOTALL)
+        if match:
+            try:
+                memory_write = json.loads(match.group(1))
+                response_text = response_text[:match.start()].strip()
+            except Exception as e:
+                logger.error(f"Failed to parse memory_write JSON block: {e}")
+
         return AgentResult(
             response_text=response_text,
             sources=[
@@ -165,4 +215,5 @@ Cite sources at the end."""
             agent_name=self.AGENT_NAME,
             retrieval_tier=retrieval.get("tier_used", ""),
             confidence=retrieval.get("confidence", 0.0),
+            memory_write=memory_write,
         )

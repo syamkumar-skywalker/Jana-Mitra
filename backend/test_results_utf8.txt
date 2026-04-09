@@ -1,0 +1,148 @@
+﻿.\venv\Scripts\python.e
+xe : Gemini Intent 
+Distiller failed: 404 m
+odels/gemini-1.5-pro-la
+test is not found for 
+API version v1beta, or 
+is not supported for 
+generateContent. Call 
+ListModels to see the 
+list of available 
+models and their 
+supported methods. ù 
+trying Groq
+At line:1 char:1
++ .\venv\Scripts\python
+.exe debug_chat.py > 
+test_results.txt 2>&1
++ ~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo     
+         : NotSpecifi  
+  ed: (Gemini Intent   
+  D.... ù trying Gr    
+oq:String) [], Rem    
+oteException
+    + FullyQualifiedEr 
+   rorId : NativeComm  
+  andError
+ 
+Gemini call failed: 
+404 models/gemini-1.5-p
+ro-latest is not found 
+for API version 
+v1beta, or is not 
+supported for 
+generateContent. Call 
+ListModels to see the 
+list of available 
+models and their 
+supported methods. ù 
+trying Groq
+Optional workflow 
+metadata extraction 
+failed for 
+kerala_industry: 
+Cannot run the event 
+loop while another 
+loop is running
+C:\Users\syamb\jm\backe
+nd\tools\smart_retrieva
+l.py:399: 
+RuntimeWarning: 
+coroutine 'fetch_page' 
+was never awaited
+  logger.warning("Optio
+nal workflow metadata 
+extraction failed for 
+%s: %s", source_key, 
+wf_exc)
+RuntimeWarning: Enable 
+tracemalloc to get the 
+object allocation 
+traceback
+Optional workflow 
+metadata extraction 
+failed for kerala_gov: 
+Cannot run the event 
+loop while another 
+loop is running
+Optional workflow 
+metadata extraction 
+failed for myscheme: 
+Cannot run the event 
+loop while another 
+loop is running
+Scrape failed for 
+https://nsap.nic.in/: 
+[Errno 11001] 
+getaddrinfo failed
+Optional workflow 
+metadata extraction 
+failed for mangalyam: 
+Cannot run the event 
+loop while another 
+loop is running
+Gemini failed: 404 mode
+ls/gemini-1.5-pro-lates
+t is not found for API 
+version v1beta, or is 
+not supported for 
+generateContent. Call 
+ListModels to see the 
+list of available 
+models and their 
+supported methods. ù 
+trying Groq
+Gemini failed: 404 mode
+ls/gemini-1.5-pro-lates
+t is not found for API 
+version v1beta, or is 
+not supported for 
+generateContent. Call 
+ListModels to see the 
+list of available 
+models and their 
+supported methods. ù 
+trying Groq
+Testing orchestrator trace on Palakkad farmer query...
+
+
+=== RESPONSE TEXT ===
+To obtain a subsidy for purchasing an agricultural tractor in Palakkad, Kerala, you can explore the various schemes offered by the government. As a farmer in Palakkad, you may be eligible for subsidies under the agricultural sector-specific schemes.
+
+Firstly, you can visit the Kerala Government's official website (https://kerala.gov.in) to find information on the latest schemes and subsidies available for farmers. Additionally, you can check the Directorate of Industries and Commerce website (https://industry.kerala.gov.in) for any sector-specific training programs or subsidies for agricultural equipment.
+
+You can also use the myScheme platform (https://www.myscheme.gov.in) to find schemes that you are eligible for. The platform provides a convenient three-step process to discover government schemes: enter your attributes, find relevant schemes, and select from the list of eligible schemes.
+
+To apply for a subsidy, you can follow these steps:
+
+1. Visit the Kerala Government's website or the myScheme platform to find the relevant scheme.
+2. Check your eligibility for the scheme based on your profile (male, farmer, Palakkad district).
+3. If eligible, proceed to the application page and fill in the required details.
+4. Submit the application and wait for further instructions.
+
+Some schemes that you may be eligible for include:
+
+* Subsidy schemes for agricultural equipment, such as tractors, under the Directorate of Industries and Commerce.
+* Sector-specific training programs for farmers under the RAMP scheme.
+* Other schemes and subsidies offered by the Kerala Government for farmers.
+
+Please note that the specific schemes and application processes may vary, and it's essential to check the official websites for the latest information.
+
+Sources:
+- kerala_industry: https://industry.kerala.gov.in
+- kerala_gov: https://kerala.gov.in
+- myscheme: https://www.myscheme.gov.in
+
+=== AGENT USED ===
+scheme
+=== TIER USED ===
+registry
+=== SCHEMES FOUND ===
+- Subsidy scheme for agricultural equipment: Subsidy for purchasing agricultural tractors
+- RAMP scheme: Sector-specific training programs for farmers
+
+[V2 Internal] Checking if profile signals were likely extracted...
+

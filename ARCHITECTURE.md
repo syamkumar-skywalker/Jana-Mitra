@@ -44,20 +44,19 @@ The backend is built in Python using FastAPI, leveraging asynchronous programmin
 The Orchestrator is the central brain of the backend. Every POST request to `/api/chat` passes through here.
 
 **Workflow Workflow:**
-1. **Audio Interception (STT)**: If the payload contains `audio_base64`, the orchestrator immediately halts text processing and sends the payload to **Sarvam AI** for Speech-to-Text conversion (specifically tuned for `ml-IN` Malayalam).
-2. **Intent Classification**: The orchestrator uses a lightweight LLM call to classify the user's intent into three categories:
-   - `scheme`: General citizen welfare, agriculture, housing.
-   - `sme`: Business, MSME, factories, GST, loans.
-   - `grievance`: Complaints, RTI applications, legal rights.
-3. **Agent Dispatch**: The query, user profile context, conversation history, and user's `language` preference are bundled and dispatched to the respective Agent (`SchemeAgent`, `SMEAgent`, or `GrievanceAgent`).
-4. **Voice Generation (TTS)**: Once the agent returns a text response, the Orchestrator parallelly fires off an async request back to Sarvam AI to synthesize the Malayalam/English text back into lifelike audio.
+1. **Audio Interception (STT)**: If the payload contains `audio_base64`, the orchestrator immediately sends it to **Sarvam AI** for Speech-to-Text conversion.
+2. **Intent Distillation**: The orchestrator calls the `IntentDistiller` to extract **profile signals** (BPL, occupation, district) and an optimized **Knowledge Probe query** in one pass.
+3. **Agent Dispatch**: Based on distilled signals, the query, profile, and history are dispatched to the respective Agent (`SchemeAgent`, `SMEAgent`, or `GrievanceAgent`).
+4. **Knowledge Probe (Hybrid RAG)**: The agent calls `smart_retrieve()`, which uses distilled profile signals to apply **hard filters** (e.g., eligibility) and **soft boosts** (e.g., gender/caste targeting) to retrieval results.
+5. **Memory Write-Back**: Once the agent generates a response, the orchestrator parses the `<memory_write>` JSON block to update user state dynamically.
+6. **Voice Generation (TTS)**: The final text is synthesized back into lifelike audio via Sarvam AI.
 
 ### 3.2 The Agent Pipeline
-Agents are specialized wrappers around the LLM (`gemini-1.5-flash-latest` or Groq `llama-3.3-70b-versatile` fallback).
+Agents are specialized wrappers around the LLM (`gemini-2.0-flash` or Groq `llama-3.3-70b-versatile` fallback).
 
-- **`SchemeAgent`**: Focused on proactive assistance. Its system prompt mandates explaining eligibility criteria and required documents for Kerala/Central schemes.
-- **`SMEAgent`**: Focused on business pragmatism. Its prompt is hard-coded to ignore "start-up checklists" if the user is expanding an existing business, prioritizing MUDRA, PMEGP, and exact industrial compliance.
-- **`GrievanceAgent`**: Handles high-stakes legal queries. It uniquely possesses the power to flag `rti_generated=True` if the user is asking how to file a Right to Information request, returning specific PDF generation targets.
+- **`SchemeAgent`**: An expert counselor that helps citizens stack State and Central schemes for maximum benefit.
+- **`SMEAgent`**: A pragmatic business mentor for Kerala entrepreneurs, natively handling MUDRA, PMEGP, and exact industrial compliance.
+- **`GrievanceAgent`**: Formulates formal complaints and extracts fields for RTI document generation.
 
 **Dynamic Prompting:** Each agent intercepts the `language` parameter. If English is selected, the agent executes `string.replace()` on its core system prompt, fundamentally rewriting the model's constraints just before generation to force the output language gracefully.
 
@@ -67,11 +66,13 @@ Agents are specialized wrappers around the LLM (`gemini-1.5-flash-latest` or Gro
 
 This is the crown jewel of Jana Mitra (`tools/smart_retrieval.py`). It implements a cascading fallback to guarantee an answer.
 
-### Tier 1: Qdrant Local Vector Search
-1. **Expansion**: A Malayalam user query (e.g., "വീട് വെക്കാൻ സഹായം") is passed to a lightweight Gemini prompt to generate 5 robust English search terms (e.g., "PMAY housing scheme", "LIFE mission Kerala").
-2. **Embedding**: The text is embedded using `sentence-transformers/all-MiniLM-L6-v2` running natively on the CPU.
-3. **Similarity**: The embeddings are compared against the local `Qdrant` vector database using Cosine Similarity.
-4. **Confidence Check**: If the similarity score is `≥ 0.75`, the system returns the chunked text and stops immediately (Latency: ~0.5s).
+### Tier 1: Qdrant Local Vector Search (The Knowledge Probe)
+1. **Expansion**: The Intent Distiller generates a robust English-expanded query specifically for the Knowledge Probe.
+2. **Embedding**: The text is embedded using `all-MiniLM-L6-v2` running natively on CPU.
+3. **Hybrid Filtering**: Qdrant performs a similarity search, but results are dynamically gated:
+    - **Hard Filters**: Metadata such as `bpl_required` or `district` must match the user's distilled profile.
+    - **Soft Scoring**: Similarity scores are boosted based on `gender` or `caste` metadata to prioritize targeted benefits.
+4. **Confidence Check**: If the similarity score (post-boosts) is `≥ 0.75`, the system returns the chunked text and stops immediately. Tier 1 also implements **Confidence Decay** based on the `last_verified` metadata field.
 
 ### Tier 2: Registry Source Scraping
 If Tier 1 fails, the system cross-references the expanded keywords against `config/govt_sources.py` (a curated registry of 100+ government portals).

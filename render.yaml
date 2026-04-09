@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: jana-mitra-backend
+    env: python
+    region: singapore # Closest to Kerala
+    buildCommand: "cd backend && pip install -r requirements.txt"
+    startCommand: "cd backend && uvicorn main:app --host 0.0.0.0 --port $PORT"
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: SARVAM_API_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: FRONTEND_URL
+        value: "https://your-vercel-domain.vercel.app" # Update this in Render dashboard after Vercel deploy
+    disk:
+      name: qdrant-data
+      mountPath: /opt/render/project/src/backend/qdrant_storage
+      sizeGB: 1
+    
+    # We will let Render manage the health checks automatically via the 0.0.0.0 binding

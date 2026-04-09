@@ -140,14 +140,15 @@ def _expand_query_to_english(malayalam_query: str) -> List[str]:
     Example: "വൃദ്ധ പെൻഷൻ" → ["old age pension", "NSAP", "IGNOAPS",
                                    "senior citizen scheme", "Kerala State Pension"]
     """
-    prompt = f"""You are a search query expander for Indian government schemes.
-Given this query (possibly in Malayalam), generate 5 English search terms
-that would find relevant government schemes or policies.
+    prompt = f"""You are a vital search query expander for Indian government schemes and business policies.
+Given this user query, generate 5 highly specific English search terms that would find relevant government schemes, grants, regulations, or policies.
 
-Query: {malayalam_query}
+CRITICAL RULE: Do NOT copy the example output. You MUST generate terms directly related to the user's specific query.
+
+User Query: {malayalam_query}
 
 Return ONLY a JSON array of 5 strings, nothing else.
-Example: ["old age pension", "NSAP pension scheme", "IGNOAPS", "senior citizen benefit", "Kerala pension"]"""
+Example format: ["query specific term 1", "query specific term 2", "query specific term 3", "query term 4", "query term 5"]"""
 
     try:
         result = _call_gemini(prompt)
@@ -218,22 +219,23 @@ def _tier1_local_search(
     expanded_terms: List[str],
     category: Optional[str] = None,
     n_results: int = 5,
+    profile_filters: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
     """
     Search Qdrant locally with original + expanded query terms.
-    Returns best results across all searches.
+    Applies V2 Knowledge Probe Profile Filtering.
     """
     try:
         vs = _get_vector_store()
         all_results: List[Dict[str, Any]] = []
         seen_ids: set = set()
 
-        # Search with each expanded term
+        # Search with each expanded term, fetch 20 for broad net
         all_queries = [query] + expanded_terms
         for search_query in all_queries:
             results = vs.search(
                 query=search_query,
-                n_results=n_results,
+                n_results=20,  # Cast wide net for post-filtering
                 category=category,
             )
             for r in results:
@@ -241,15 +243,57 @@ def _tier1_local_search(
                     seen_ids.add(r["id"])
                     all_results.append(r)
 
-        # Sort by score descending, take top n_results
-        all_results.sort(key=lambda x: x["score"], reverse=True)
-        top_results = all_results[:n_results]
+        applicable = []
+        for r in all_results:
+            meta = r.get("metadata", {})
+            semantic_score = r["score"]
+            final_score = semantic_score
+            
+            # Hybrid Filtering
+            if profile_filters:
+                # Discard non-applicable BPL requirements
+                if profile_filters.get("bpl") is False and meta.get("eligibility_bpl_required"):
+                    continue
+                # Discard mismatching geography
+                geo = profile_filters.get("geography")
+                if geo and meta.get("eligibility_geography"):
+                    if geo.lower() not in [g.lower() for g in meta["eligibility_geography"]]:
+                        continue
+                        
+                # Soft score boosts
+                if profile_filters.get("gender") and meta.get("eligibility_gender"):
+                    if meta["eligibility_gender"] in ["any", profile_filters["gender"]]:
+                        final_score += 0.1
+                if profile_filters.get("caste_category") and meta.get("eligibility_caste"):
+                    if profile_filters["caste_category"] in meta["eligibility_caste"]:
+                        final_score += 0.15
+                        
+            # Confidence Decay Mapping
+            base_conf = meta.get("confidence", 0.90)  # default if missing
+            # Simplified decay: if it lacks dates, we assume mild decay to 0.85
+            effective_conf = base_conf * 0.85 if not meta.get("last_verified") else base_conf
+            
+            applicable.append({
+                "result": r,
+                "relevance_score": final_score,
+                "effective_conf": effective_conf,
+                "composite": final_score * effective_conf
+            })
 
-        top_score = top_results[0]["score"] if top_results else 0.0
-        sufficient = top_score >= settings.RETRIEVAL_CONFIDENCE_THRESHOLD
+        # Sort by composite score
+        applicable.sort(key=lambda x: x["composite"], reverse=True)
+        top_applicable = applicable[:n_results]
+
+        top_score = top_applicable[0]["composite"] if top_applicable else 0.0
+        
+        # Determine if discovery is needed
+        max_conf = max((x["effective_conf"] for x in top_applicable[:3]), default=0.0)
+        sufficient = max_conf >= settings.RETRIEVAL_CONFIDENCE_THRESHOLD and len(top_applicable) > 0
+
+        final_results = [x["result"] for x in top_applicable]
 
         return {
-            "results": top_results,
+            "results": final_results,
             "top_score": top_score,
             "sufficient": sufficient,
             "tier": "local",
@@ -307,13 +351,63 @@ def _tier2_registry_scrape(
                     "section": "Live registry scrape",
                 })
 
-                # Store in Qdrant for future use
+                # Store text in Qdrant for future use
                 _store_scraped_text(
                     result["combined_text"],
                     source_key=source_key,
                     source_url=source_info.get("url", ""),
                     category=source_info.get("category", "scraped"),
                 )
+
+                # Attempt to extract and store the actionable website flow 
+                try:
+                    import asyncio
+                    from tools.web_interaction_engine.crawler import fetch_page
+                    from tools.web_interaction_engine.parser import parse_html
+                    from tools.web_interaction_engine.interpreter import interpret_page
+                    
+                    target_url = source_info.get("url", "")
+                    if target_url:
+                        # Safer async handling within potentially nested loops
+                        async def run_extraction():
+                            try:
+                                html = await fetch_page(target_url, timeout_ms=8000)
+                                if html:
+                                    parsed = parse_html(html, target_url)
+                                    workflow = interpret_page(parsed)
+                                    if workflow:
+                                        vs = _get_vector_store()
+                                        wf_metadata = {
+                                            "type": "website_flow",
+                                            "source_key": source_key,
+                                            "url": target_url,
+                                            "steps": [s.model_dump() for s in workflow.steps],
+                                            "forms": [f.model_dump() for f in parsed.forms],
+                                            "actions": parsed.primary_actions
+                                        }
+                                        wf_text = f"Actionable Workflow for {target_url}\nGoal: {workflow.user_goal}\n"
+                                        wf_text += "\n".join([f"Step: {s.instruction}" for s in workflow.steps])
+                                        
+                                        vs.add_documents(
+                                            ids=[f"{source_key}_workflow"],
+                                            texts=[wf_text],
+                                            metadatas=[wf_metadata]
+                                        )
+                                        logger.info("Successfully embedded website_flow for %s into Qdrant", target_url)
+                            except Exception as e:
+                                logger.warning(f"Background extraction failed: {e}")
+
+                        try:
+                            loop = asyncio.get_event_loop()
+                            if loop.is_running():
+                                loop.create_task(run_extraction())
+                            else:
+                                loop.run_until_complete(run_extraction())
+                        except Exception:
+                            # Fallback for complex threading models
+                            pass
+                except Exception as wf_exc:
+                    logger.warning("Optional workflow metadata extraction failed for %s: %s", source_key, wf_exc)
 
     combined_text = "\n\n---\n\n".join(scraped_texts)
 
@@ -505,6 +599,7 @@ def smart_retrieve(
     query: str,
     category: Optional[str] = None,
     n_results: int = 5,
+    profile_filters: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
     """
     THE primary retrieval function for all agents.
@@ -530,7 +625,7 @@ def smart_retrieve(
     expanded_terms = _expand_query_to_english(query)
 
     # ── TIER 1: Qdrant Local Search ────────────────────────────────────────
-    tier1 = _tier1_local_search(query, expanded_terms, category, n_results)
+    tier1 = _tier1_local_search(query, expanded_terms, category, n_results, profile_filters)
 
     if tier1["sufficient"]:
         logger.info(

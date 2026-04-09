@@ -42,7 +42,7 @@ class Settings(BaseSettings):
     SARVAM_API_KEY: str = ""
 
     # ── Gemini Configuration ───────────────────────────────────────────────
-    GEMINI_MODEL: str = "gemini-1.5-flash-latest"
+    GEMINI_MODEL: str = "gemini-2.0-flash"
     GEMINI_MAX_TOKENS: int = 4096
     GEMINI_TEMPERATURE: float = 0.7
     GEMINI_MAX_RETRIES: int = 3

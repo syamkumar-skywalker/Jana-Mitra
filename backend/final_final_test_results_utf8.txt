@@ -1,0 +1,222 @@
+﻿.\venv\Scripts\python.e
+xe : Gemini Intent 
+Distiller failed: 429 
+You exceeded your 
+current quota, please 
+check your plan and 
+billing details. For 
+more information on 
+this error, head to: ht
+tps://ai.google.dev/gem
+ini-api/docs/rate-limit
+s. To monitor your 
+current usage, head 
+to: https://ai.dev/rate
+-limit. 
+At line:1 char:1
++ .\venv\Scripts\python
+.exe debug_chat.py > fi
+nal_final_test_results.
+tx ...
++ ~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~
+~~
+    + CategoryInfo     
+         : NotSpecifi  
+  ed: (Gemini Intent   
+  D...ev/rate-limit    
+. :String) [], Rem    
+oteException
+    + FullyQualifiedEr 
+   rorId : NativeComm  
+  andError
+ 
+* Quota exceeded for 
+metric: generativelangu
+age.googleapis.com/gene
+rate_content_free_tier_
+requests, limit: 0, 
+model: gemini-2.0-flash
+* Quota exceeded for 
+metric: generativelangu
+age.googleapis.com/gene
+rate_content_free_tier_
+requests, limit: 0, 
+model: gemini-2.0-flash
+* Quota exceeded for 
+metric: generativelangu
+age.googleapis.com/gene
+rate_content_free_tier_
+input_token_count, 
+limit: 0, model: 
+gemini-2.0-flash
+Please retry in 
+19.142503955s. [links {
+  description: "Learn 
+more about Gemini API 
+quotas"
+  url: "https://ai.goog
+le.dev/gemini-api/docs/
+rate-limits"
+}
+, violations {
+  quota_metric: "genera
+tivelanguage.googleapis
+.com/generate_content_f
+ree_tier_requests"
+  quota_id: "GenerateRe
+questsPerDayPerProjectP
+erModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: 
+"gemini-2.0-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+}
+violations {
+  quota_metric: "genera
+tivelanguage.googleapis
+.com/generate_content_f
+ree_tier_requests"
+  quota_id: "GenerateRe
+questsPerMinutePerProje
+ctPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: 
+"gemini-2.0-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+}
+violations {
+  quota_metric: "genera
+tivelanguage.googleapis
+.com/generate_content_f
+ree_tier_input_token_co
+unt"
+  quota_id: "GenerateCo
+ntentInputTokensPerMode
+lPerMinute-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: 
+"gemini-2.0-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+}
+, retry_delay {
+  seconds: 19
+}
+] ù trying Groq
+Gemini call failed: 
+429 You exceeded your 
+current quota, please 
+check your plan and 
+billing details. For 
+more information on 
+this error, head to: ht
+tps://ai.google.dev/gem
+ini-api/docs/rate-limit
+s. To monitor your 
+current usage, head 
+to: https://ai.dev/rate
+-limit. 
+* Quota exceeded for 
+metric: generativelangu
+age.googleapis.com/gene
+rate_content_free_tier_
+requests, limit: 0, 
+model: gemini-2.0-flash
+* Quota exceeded for 
+metric: generativelangu
+age.googleapis.com/gene
+rate_content_free_tier_
+requests, limit: 0, 
+model: gemini-2.0-flash
+* Quota exceeded for 
+metric: generativelangu
+age.googleapis.com/gene
+rate_content_free_tier_
+input_token_count, 
+limit: 0, model: 
+gemini-2.0-flash
+Please retry in 
+18.025489058s. [links {
+  description: "Learn 
+more about Gemini API 
+quotas"
+  url: "https://ai.goog
+le.dev/gemini-api/docs/
+rate-limits"
+}
+, violations {
+  quota_metric: "genera
+tivelanguage.googleapis
+.com/generate_content_f
+ree_tier_requests"
+  quota_id: "GenerateRe
+questsPerDayPerProjectP
+erModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: 
+"gemini-2.0-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+}
+violations {
+  quota_metric: "genera
+tivelanguage.googleapis
+.com/generate_content_f
+ree_tier_requests"
+  quota_id: "GenerateRe
+questsPerMinutePerProje
+ctPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: 
+"gemini-2.0-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+}
+violations {
+  quota_metric: "genera
+tivelanguage.googleapis
+.com/generate_content_f
+ree_tier_input_token_co
+unt"
+  quota_id: "GenerateCo
+ntentInputTokensPerMode
+lPerMinute-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: 
+"gemini-2.0-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+}
+, retry_delay {
+  seconds: 18
+}
+] ù trying Groq
+

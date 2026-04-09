@@ -1,0 +1,44 @@
+﻿.\venv\Scripts\python.e
+xe : Gemini Intent 
+Distiller failed: 404 m
+odels/gemini-1.5-flash 
+is not found for API 
+version v1beta, or is 
+not supported for 
+generateContent. Call 
+ListModels to see the 
+list of available 
+models and their 
+supported methods. ù 
+trying Groq
+At line:1 char:1
++ .\venv\Scripts\python
+.exe debug_chat.py > 
+final_test_results.txt 
+2>&1
++ ~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~
+~~
+    + CategoryInfo     
+         : NotSpecifi  
+  ed: (Gemini Intent   
+  D.... ù trying Gr    
+oq:String) [], Rem    
+oteException
+    + FullyQualifiedEr 
+   rorId : NativeComm  
+  andError
+ 
+Gemini call failed: 
+404 models/gemini-1.5-f
+lash is not found for 
+API version v1beta, or 
+is not supported for 
+generateContent. Call 
+ListModels to see the 
+list of available 
+models and their 
+supported methods. ù 
+trying Groq
+

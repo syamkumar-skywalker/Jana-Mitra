@@ -6,10 +6,12 @@ The central brain of Jana Mitra. Every user request flows through here.
 Flow:
     1. If audio → STT transcribe → get text
     2. Classify intent via Gemini (8 categories)
-    3. Dispatch to agent: SchemeAgent, SMEAgent, or GrievanceAgent
-    4. Each agent calls smart_retrieve() → builds prompt → gets Malayalam answer
-    5. If TTS enabled → synthesize audio response
-    6. Return ChatResponse
+    3. DECISION ENGINE: Classify query as REALTIME/GENERAL/UNCERTAIN
+    4. Dispatch to agent with DecisionVerdict (forces tool-first behavior)
+    5. Each agent calls smart_retrieve() → builds prompt → gets Malayalam answer
+    6. OUTPUT ENFORCER: Validate response quality before returning
+    7. If TTS enabled → synthesize audio response
+    8. Return ChatResponse
 
 Intent classes:
     scheme_query, scheme_apply → SchemeAgent
@@ -37,6 +39,11 @@ from models.request_models import (
 from agents.scheme_agent import SchemeAgent, AgentResult
 from agents.sme_agent import SMEAgent
 from agents.grievance_agent import GrievanceAgent
+from agents.navigation_agent import NavigationAgent
+from agents.prompt_intelligence.intent_distiller import IntentDistiller
+from agents.decision_engine import DecisionEngine, QueryCategory
+from agents.output_enforcer import OutputEnforcer
+from memory.memory_manager import MemoryManager
 from voice.stt import transcribe_base64
 from voice.tts import synthesize_speech
 
@@ -46,96 +53,37 @@ logger = logging.getLogger(__name__)
 # ── Intent Classification ──────────────────────────────────────────────────
 
 INTENT_CATEGORIES = {
-    "scheme_query": "scheme",
-    "scheme_apply": "scheme",
-    "sme_compliance": "sme",
-    "sme_funding": "sme",
-    "export_query": "sme",
-    "rti_request": "grievance",
-    "grievance": "grievance",
-    "general": "scheme",  # default → scheme agent
+    "scheme_discovery": "scheme",
+    "application_status": "scheme",
+    "document_help": "scheme",
+    "sme_guidance": "sme",
+    "grievance_filing": "grievance",
+    "navigation": "navigation",
 }
-
-
-# Quick keyword-based pre-classification (fast, no LLM needed)
-SME_KEYWORDS = [
-    "gst", "udyam", "msme", "fssai", "mudra", "pmegp", "cgtmse", "startup",
-    "business", "registration", "license", "export", "import", "iec",
-    "factory", "company", "kfc loan", "ksidc", "kinfra", "gem portal",
-    "bis", "hallmark", "pli", "manufacturing", "trade", "tender",
-    "compliance", "pf", "esi", "epfo", "esic", "labour law",
-    "സംരംഭം", "ബിസിനസ്", "രജിസ്ട്രേഷൻ", "ലൈസൻസ്", "കയറ്റുമതി",
-]
-
-GRIEVANCE_KEYWORDS = [
-    "rti", "right to information", "grievance", "complaint", "corruption",
-    "lokayukta", "vigilance", "consumer complaint", "cpgrams",
-    "cm helpline", "distress relief", "appeal",
-    "വിവരാവകാശം", "പരാതി", "അഴിമതി", "ലോകായുക്ത",
-]
-
-
-def _quick_classify(query: str) -> Optional[str]:
-    """Fast keyword-based classification. Returns agent name or None."""
-    query_lower = query.lower()
-
-    # Check grievance keywords first (higher priority)
-    for kw in GRIEVANCE_KEYWORDS:
-        if kw in query_lower:
-            return "grievance"
-
-    # Check SME keywords
-    for kw in SME_KEYWORDS:
-        if kw in query_lower:
-            return "sme"
-
-    return None  # needs LLM classification
-
-
-def _llm_classify(query: str) -> str:
-    """Use Gemini to classify intent. Returns agent name."""
-    prompt = f"""Classify this user query into ONE of these categories:
-
-Categories:
-- scheme_query: asking about a government welfare scheme, pension, housing, health, education, agriculture benefit
-- scheme_apply: asking HOW to apply for a scheme
-- sme_compliance: asking about business registration, GST, FSSAI, labor compliance
-- sme_funding: asking about business loans, MUDRA, PMEGP, CGTMSE, startup funding
-- export_query: asking about export, import, IEC, trade, PLI
-- rti_request: wants to file an RTI or asks about right to information
-- grievance: wants to file a complaint, report corruption, consumer issue
-- general: anything else
-
-Query: {query}
-
-Return ONLY the category name, nothing else. Example: scheme_query"""
-
-    try:
-        if settings.GEMINI_API_KEY:
-            genai.configure(api_key=settings.GEMINI_API_KEY)
-            model = genai.GenerativeModel(settings.GEMINI_MODEL)
-            response = model.generate_content(prompt)
-            category = response.text.strip().lower().replace('"', '').replace("'", "")
-            if category in INTENT_CATEGORIES:
-                return INTENT_CATEGORIES[category]
-    except Exception as exc:
-        logger.warning("LLM intent classification failed: %s", exc)
-
-    return "scheme"  # default to scheme agent
 
 
 # ── Orchestrator ───────────────────────────────────────────────────────────
 
 class Orchestrator:
     """
-    Central request handler. Routes user queries to the right agent
-    and manages voice I/O.
+    Central request handler. Routes user queries through the Intent Distiller
+    before dispatching highly optimized context to the specialist agents.
     """
 
     def __init__(self) -> None:
         self._scheme_agent = SchemeAgent()
         self._sme_agent = SMEAgent()
         self._grievance_agent = GrievanceAgent()
+        self._navigation_agent = NavigationAgent()
+        
+        # Initialize Cognitive Memory & Distiller Layers
+        self._reasoner = IntentDistiller()
+        self._memory_manager = MemoryManager()
+        
+        # Initialize Decision Engine & Output Enforcer
+        self._decision_engine = DecisionEngine()
+        self._output_enforcer = OutputEnforcer()
+        
         self._is_demo_mode = not bool(settings.GEMINI_API_KEY)
         if self._is_demo_mode:
             logger.warning("DEMO MODE ENABLED: No GEMINI_API_KEY found. Orchestrator will return mock responses.")
@@ -212,32 +160,98 @@ class Orchestrator:
                 retrieval_tier_used="Tier 1"
             )
 
-        # ── Step 2: Classify intent ───────────────────────────────────────
-        agent_name = _quick_classify(query)
-        if agent_name is None:
-            agent_name = _llm_classify(query)
-
-        logger.info("Intent classified: '%s' → agent '%s'", query[:50], agent_name)
-
-        # ── Step 3: Dispatch to agent ─────────────────────────────────────
-        user_profile = request.user_profile
-        conversation_history = [
+        # ── Step 2: Intent Distiller (replaces CRE) ──────────────────────
+        session_id = request.user_profile.phone if getattr(request.user_profile, 'phone', None) else "default"
+        history_dicts = [
             {"role": m.role, "content": m.content}
             for m in request.conversation_history
         ] if request.conversation_history else None
 
+        # Build highly-dense context payload via the Memory Manager (STM + LTM + Episodic hits)
+        context_payload = self._memory_manager.build_context(
+            session_id=session_id,
+            user_id=session_id,  # Pseudonymizing session_id to user_id for strict boundaries
+            current_query=query,
+            history=history_dicts,
+            user_profile=request.user_profile
+        )
+        
+        # Pass everything into the Intent Distiller single-pass LLM extraction
+        distiller_output = self._reasoner.analyze(query, context_payload)
+        
+        if not distiller_output:
+            logger.error("Intent Distiller failed completely. Falling back to naive routing.")
+            from pydantic import BaseModel
+            class DefaultDistiller(BaseModel):
+                primary_intent: str = "scheme_discovery"
+                knowledge_probe_query: str = query
+            distiller_output = DefaultDistiller()
+
+        raw_intent = getattr(distiller_output, 'primary_intent', 'scheme_discovery')
+        agent_name = INTENT_CATEGORIES.get(raw_intent, 'scheme')
+        optimized_prompt = getattr(distiller_output, 'knowledge_probe_query', query)
+
+        logger.info("Distiller routing intent '%s' → agent '%s'", raw_intent, agent_name)
+
+        # ── Step 2.5: DECISION ENGINE — classify REALTIME vs GENERAL ──────
+        verdict = self._decision_engine.classify(query, intent=raw_intent)
+        logger.info(
+            "Decision Engine verdict: %s (requires_web=%s, conf=%.2f)",
+            verdict.category.value, verdict.requires_web_tools, verdict.confidence,
+        )
+
+        # ── Step 3: Dispatch optimized Prompt to targeted downstream Agent ─
+        # We pass the full distiller_output AND decision verdict as kwargs
+        kwargs = {
+            "language": request.language,
+            "distiller_payload": distiller_output,
+            "decision_verdict": verdict,
+        }
+        
         if agent_name == "sme":
             result = await self._sme_agent.handle(
-                query, user_profile, conversation_history, language=request.language
+                optimized_prompt, request.user_profile, history_dicts, **kwargs
             )
         elif agent_name == "grievance":
             result = await self._grievance_agent.handle(
-                query, user_profile, conversation_history, language=request.language
+                optimized_prompt, request.user_profile, history_dicts, **kwargs
+            )
+        elif agent_name == "navigation":
+            result = await self._navigation_agent.handle(
+                query, request.user_profile, history_dicts, **kwargs
             )
         else:
             result = await self._scheme_agent.handle(
-                query, user_profile, conversation_history, language=request.language
+                optimized_prompt, request.user_profile, history_dicts, **kwargs
             )
+
+        # ── Step 3.5: OUTPUT ENFORCER — validate response quality ─────────
+        enforced = self._output_enforcer.enforce(
+            response_text=result.response_text,
+            was_realtime=(verdict.category in (QueryCategory.REALTIME, QueryCategory.UNCERTAIN)),
+            retrieval_context="",  # agents already used retrieval internally
+            sources=result.sources,
+            language=request.language,
+            agent_category=agent_name,
+        )
+        if enforced.was_modified:
+            logger.info(
+                "Output Enforcer modified response: %s (quality=%.2f)",
+                enforced.modifications_made,
+                enforced.quality_report.quality_score if enforced.quality_report else 0,
+            )
+            result.response_text = enforced.text
+
+        # Dispatch cognitive execution telemetry back across all 3 layers (STM, LTM, Episodic)
+        self._memory_manager.update_all_layers(
+            session_id=session_id,
+            user_id=session_id,
+            current_query=query,
+            distiller_output=distiller_output,
+            response_text=result.response_text,
+            agent_used=result.agent_name,
+            agent_memory_write=getattr(result, 'memory_write', None)
+        )
 
         # ── Step 4: TTS if configured ─────────────────────────────────────
         response_audio = None

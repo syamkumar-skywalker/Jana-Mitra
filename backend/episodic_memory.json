@@ -1,0 +1,254 @@
+[
+  {
+    "episode_id": "ee44e70f-2c20-49e2-8a82-3e4b8fe61d2f",
+    "timestamp": 1774285682.8775764,
+    "input_query": "5 years",
+    "refined_prompt": "The user is an electronics component assembly factory owner with 20 crores in annual revenue, seeking funding and assistance for exporting products worth 15 crores and requiring 100 crores in funding, having been in operation for 5 years. The user needs tailored funding options and export assistance. Respond entirely in EN.",
+    "agent_used": "scheme",
+    "outcome": "\u0d28\u0d3f\u0d19\u0d4d\u0d19\u0d33\u0d41\u0d1f\u0d46 \u0d07\u0d32\u0d15\u0d4d\u0d1f\u0d4d\u0d30\u0d4b\u0d23\u0d3f\u0d15\u0d4d\u0d38\u0d4d \u0d15\u0d2e\u0d4d\u0d2a\u0d4b\u0d23\u0d28\u0d4d\u0d31\u0d4d \u0d05\u0d38\u0d02\u0d2c\u0d4d\u0d32\u0d3f \u0d2b\u0d3e\u0d15\u0d4d\u0d1f\u0d31\u0d3f\u0d15\u0d4d\u0d15\u0d4d \u0d2b\u0d23\u0d4d\u0d1f\u0d3f\u0d02\u0d17\u0d4d \u0d38\u0d39\u0d3e\u0d2f\u0d02 \u0d24\u0d47\u0d1f\u0d41\u0d28\u0d4d\u0d28\u0d24\u0d3f\u0d28\u0d4d \u0d1e\u0d3e\u0d7b \u0d38\u0d39\u0d3e\u0d2f\u0d3f\u0d15\u0d4d\u0d15\u0d3e\u0d7b \u0d24\u0d2f\u0d4d\u0d2f\u0d3e\u0d31\u0d3e\u0d23\u0d4d. \u0d28...",
+    "success": true
+  },
+  {
+    "episode_id": "824be47f-d410-4235-aeeb-130d3036dda8",
+    "timestamp": 1774285758.4993365,
+    "input_query": "help me to apply step by step and what all is needed because i am new to this area",
+    "refined_prompt": "The user is seeking funding and assistance to expand their electronics component assembly factory's export operations, with a revenue of 20 crores, export value of 15 crores, and funding required of 100 crores. They are interested in schemes such as Make in India, GeM, and Export Promotion Council of India. Provide a step-by-step guide on how to apply for these schemes. Respond entirely in EN.",
+    "agent_used": "scheme",
+    "outcome": "\u0d28\u0d3f\u0d19\u0d4d\u0d19\u0d33\u0d41\u0d1f\u0d46 \u0d07\u0d32\u0d15\u0d4d\u0d1f\u0d4d\u0d30\u0d4b\u0d23\u0d3f\u0d15\u0d4d\u0d38\u0d4d \u0d15\u0d2e\u0d4d\u0d2a\u0d4b\u0d23\u0d28\u0d4d\u0d31\u0d4d \u0d05\u0d38\u0d02\u0d2c\u0d4d\u0d32\u0d3f \u0d2b\u0d3e\u0d15\u0d4d\u0d1f\u0d31\u0d3f\u0d15\u0d4d\u0d15\u0d4d \u0d2b\u0d23\u0d4d\u0d1f\u0d3f\u0d02\u0d17\u0d4d \u0d38\u0d39\u0d3e\u0d2f\u0d02 \u0d24\u0d47\u0d1f\u0d41\u0d28\u0d4d\u0d28\u0d24\u0d3f\u0d28\u0d4d \u0d1e\u0d3e\u0d7b \u0d38\u0d39\u0d3e\u0d2f\u0d3f\u0d15\u0d4d\u0d15\u0d3e\u0d7b \u0d24\u0d2f\u0d4d\u0d2f\u0d3e\u0d31\u0d3e\u0d23\u0d4d. \u0d28...",
+    "success": true
+  },
+  {
+    "episode_id": "b6b8cd44-254f-483a-8610-37174183013b",
+    "timestamp": 1774285844.4868338,
+    "input_query": "15 crores",
+    "refined_prompt": "The user is an electronics component assembly factory owner with 5 years of experience, seeking funds and assistance for exporting products, having a revenue of 20 crores, export value of 15 crores, and requiring funding of 100 crores. The user has a projected annual export revenue of 15 crores. Respond entirely in EN.",
+    "agent_used": "scheme",
+    "outcome": "\u0d28\u0d2e\u0d38\u0d4d\u0d15\u0d3e\u0d30\u0d02. \u0d1e\u0d3e\u0d7b \u0d28\u0d3f\u0d19\u0d4d\u0d19\u0d33\u0d41\u0d1f\u0d46 \u0d1a\u0d4b\u0d26\u0d4d\u0d2f\u0d02 \u0d2e\u0d28\u0d38\u0d4d\u0d38\u0d3f\u0d32\u0d3e\u0d15\u0d4d\u0d15\u0d3f. \u0d28\u0d3f\u0d19\u0d4d\u0d19\u0d7e\u0d15\u0d4d\u0d15\u0d4d \u0d07\u0d32\u0d15\u0d4d\u0d1f\u0d4d\u0d30\u0d4b\u0d23\u0d3f\u0d15\u0d4d\u0d38\u0d4d \u0d15\u0d2e\u0d4d\u0d2a\u0d4b\u0d23\u0d28\u0d4d\u0d31\u0d4d \u0d05\u0d38\u0d02\u0d2c\u0d4d\u0d32\u0d3f \u0d2b\u0d3e\u0d15\u0d4d\u0d1f\u0d31\u0d3f \u0d09\u0d23\u0d4d\u0d1f\u0d4d, \u0d05\u0d24\u0d3f\u0d28\u0d4d...",
+    "success": true
+  },
+  {
+    "episode_id": "abeee42c-7149-4d27-a349-5263eaed5c48",
+    "timestamp": 1774286014.0745792,
+    "input_query": "I am an electronics component assembly owner and i want to get funding to expand my business and also support for export more",
+    "refined_prompt": "The user is an electronics component assembly owner with 5 years of experience, seeking funding to expand their business and increase exports. Their current revenue is 20 crores, with an export value of 15 crores, and they require 100 crores in funding. They are interested in schemes such as Make in India, GeM, and Export Promotion Council of India. Please provide guidance on the most suitable funding options and export support, considering their business profile and financials. Respond entirely in EN.",
+    "agent_used": "scheme",
+    "outcome": "**Welcome to Jana Mitra, your AI assistant for Kerala government schemes**\n\nAs an electronics component assemb...",
+    "success": true
+  },
+  {
+    "episode_id": "29edcf6b-ada2-4342-aea6-94700cc0d18d",
+    "timestamp": 1774286063.5307584,
+    "input_query": "yes",
+    "refined_prompt": "The user is an electronics component assembly owner with 5 years of experience, seeking funding and support to expand their business and increase exports, with a current revenue of 20 crores and an export value of 15 crores, requiring 100 crores in funding. The user has shown interest in the Make in India, GeM, and Export Promotion Council of India schemes. Provide guidance on the application process and required documents for these schemes, and offer recommendations for increasing exports and expanding the business. Respond entirely in EN.",
+    "agent_used": "scheme",
+    "outcome": "**Welcome to Jana Mitra, your AI assistant for Kerala government schemes**\n\nAs an electronics component assemb...",
+    "success": true
+  },
+  {
+    "episode_id": "fb377b14-b1a3-45fd-8f20-de5712401812",
+    "timestamp": 1774286770.743885,
+    "input_query": "1.5 lakhs per month and desired is around 15 lakhs",
+    "refined_prompt": "The user, a low-income individual with a monthly income of 1.5 lakhs and an annual income of 18 lakhs, is seeking an affordable loan to build their first home with a desired loan amount of around 15 lakhs. The user has previously interacted with the system regarding their business, which is an electronics component assembly with 5 years of vintage, 20 crores in revenue, and 15 crores in export value. The user is applying for schemes such as Make in India, GeM, and Export Promotion Council of India. Please provide loan options and guidance on the application process. Respond entirely in EN.",
+    "agent_used": "scheme",
+    "outcome": "Given your income and desired loan amount, I'd like to clarify that your monthly income of 1.5 lakhs and annua...",
+    "success": true
+  },
+  {
+    "episode_id": "e964a5e8-1356-4bbb-9030-08b7a4b90f2a",
+    "timestamp": 1774286938.9413764,
+    "input_query": "okay electronic assembly business was of my owner i just work there",
+    "refined_prompt": "The user is seeking an affordable loan to build their first home, with a monthly income of 1.5 lakhs and a desired loan amount of 15 lakhs. They have an electronics component assembly business with a revenue of 20 crores and an export value of 15 crores. The user's annual income is 18 lakhs. Provide loan options and schemes that the user may be eligible for, considering their business profile and income. Respond entirely in EN.",
+    "agent_used": "scheme",
+    "outcome": "Given your income and desired loan amount, I'd like to clarify that your monthly income of 1.5 lakhs and annua...",
+    "success": true
+  },
+  {
+    "episode_id": "422b5571-d9a6-4f8a-995e-702bc719b42e",
+    "timestamp": 1774412415.3595352,
+    "input_query": "Hello i am an artisan worker who wants to expand my buisness so i need support for that?",
+    "refined_prompt": "",
+    "agent_used": "scheme",
+    "outcome": "I'm happy to help you with the available information. However, I don't see a specific question or user profile...",
+    "success": false
+  },
+  {
+    "episode_id": "653dbde3-e3b1-462f-b52b-aeb26de50f87",
+    "timestamp": 1774412521.861306,
+    "input_query": "I am a farmer who wants to get access to better harvesting machines",
+    "refined_prompt": "",
+    "agent_used": "scheme",
+    "outcome": "I understand that you're an artisan worker looking to expand your business and seeking support for it. Based o...",
+    "success": false
+  },
+  {
+    "episode_id": "8319dd51-fe3a-4517-8872-e8f2057dff69",
+    "timestamp": 1774412606.8531604,
+    "input_query": "Hello i am an artisan worker who wants to expand my buisness so i need support for that?",
+    "refined_prompt": "",
+    "agent_used": "sme",
+    "outcome": "I see you're looking to explore government schemes and services for your business. That's a great step towards...",
+    "success": false
+  },
+  {
+    "episode_id": "da1cb130-8418-4931-a656-178da8b5d736",
+    "timestamp": 1774412691.7848635,
+    "input_query": "I am a farmer who wants to get access to better harvesting machines",
+    "refined_prompt": "",
+    "agent_used": "scheme",
+    "outcome": "I can see that you're looking for information on various government schemes available in Kerala. I'm here to h...",
+    "success": false
+  },
+  {
+    "episode_id": "2546c9f8-fc93-4b1a-9b6e-036af2868ade",
+    "timestamp": 1774413015.2822213,
+    "input_query": "I am a farmer who wants to get access to better harvesting machines",
+    "refined_prompt": "",
+    "agent_used": "scheme",
+    "outcome": "I can see that you're looking for information on government schemes, but it seems like you haven't specified w...",
+    "success": false
+  },
+  {
+    "episode_id": "230d9626-6f71-4cf5-aafe-df4e7c20b919",
+    "timestamp": 1774413060.948868,
+    "input_query": "I am a farmer who wants to get access to better harvesting machines",
+    "refined_prompt": "",
+    "agent_used": "scheme",
+    "outcome": "I can see that you're looking for information on various government schemes and services available in Kerala. ...",
+    "success": false
+  },
+  {
+    "episode_id": "c839b598-1325-4779-bc40-92349a8306e6",
+    "timestamp": 1774413226.5669563,
+    "input_query": "I am a farmer who wants to get access to better harvesting machines",
+    "refined_prompt": "",
+    "agent_used": "scheme",
+    "outcome": "I can see that you're looking for information on government schemes, but it seems like you haven't specified w...",
+    "success": false
+  },
+  {
+    "episode_id": "8bd611f7-5b6c-4033-b57b-02cadd26e9ee",
+    "timestamp": 1774413404.3488717,
+    "input_query": "i am a farmer and i need help to access to better harvesting machines",
+    "refined_prompt": "",
+    "agent_used": "scheme",
+    "outcome": "I can see you're looking for information on government schemes, but it seems like you haven't specified which ...",
+    "success": false
+  },
+  {
+    "episode_id": "3b390999-0a03-45aa-8ec3-5059beb57a5a",
+    "timestamp": 1774413569.792532,
+    "input_query": "Okay then i am a below poverty line person trying to get assistance to buildnew home",
+    "refined_prompt": "",
+    "agent_used": "scheme",
+    "outcome": "I can see that you're a farmer looking for better harvesting machines, and I'm more than happy to help you exp...",
+    "success": false
+  },
+  {
+    "episode_id": "41d791b6-61f1-45ae-9d7e-61fdebf847e4",
+    "timestamp": 1774414850.504375,
+    "input_query": "I am a farmer from Palakkad. I need help getting a tractor for my farm.",
+    "refined_prompt": "subsidy for purchasing agricultural tractor in Palakkad Kerala",
+    "agent_used": "scheme",
+    "outcome": "To obtain a subsidy for purchasing an agricultural tractor in Palakkad, Kerala, you can explore various govern...",
+    "success": true
+  },
+  {
+    "episode_id": "3a210566-7a84-4148-ad0a-46da9297d568",
+    "timestamp": 1774414907.8740277,
+    "input_query": "I am a farmer from Palakkad. I need help getting a tractor for my farm.",
+    "refined_prompt": "subsidy for purchasing agricultural tractor in Palakkad Kerala",
+    "agent_used": "scheme",
+    "outcome": "To obtain a subsidy for purchasing an agricultural tractor in Palakkad, Kerala, you can explore the various sc...",
+    "success": true
+  },
+  {
+    "episode_id": "75cf61a4-75d9-4e0d-a103-d720eae21bd0",
+    "timestamp": 1774415034.7592995,
+    "input_query": "I am a farmer from Palakkad. I need help getting a tractor for my farm.",
+    "refined_prompt": "subsidy for purchasing agricultural tractor in Palakkad Kerala",
+    "agent_used": "scheme",
+    "outcome": "To obtain a subsidy for purchasing an agricultural tractor in Palakkad, Kerala, you can explore various govern...",
+    "success": true
+  },
+  {
+    "episode_id": "b37379c0-d3ca-465f-b1fe-439df6aa7426",
+    "timestamp": 1774415111.4775872,
+    "input_query": "I am a farmer from Palakkad. I need help getting a tractor for my farm.",
+    "refined_prompt": "subsidy for purchasing agricultural tractor in Palakkad Kerala",
+    "agent_used": "scheme",
+    "outcome": "To obtain a subsidy for purchasing an agricultural tractor in Palakkad, Kerala, you can explore various govern...",
+    "success": true
+  },
+  {
+    "episode_id": "6edc2d44-bdf8-4877-ba9f-1c25711c0165",
+    "timestamp": 1774415187.8319795,
+    "input_query": "I am a farmer and i want support to get better harvesting machines",
+    "refined_prompt": "subsidy for purchasing advanced agriculture harvesting machines",
+    "agent_used": "scheme",
+    "outcome": "To obtain a subsidy for purchasing advanced agriculture harvesting machines, you can explore various governmen...",
+    "success": true
+  },
+  {
+    "episode_id": "650bd0d7-1aee-4e6a-947e-cbc853900610",
+    "timestamp": 1774415267.1764333,
+    "input_query": "File RTI application",
+    "refined_prompt": "RTI application filing process and requirements",
+    "agent_used": "scheme",
+    "outcome": "Sorry, no information is currently available on this topic. Please visit myscheme.gov.in or contact your Panch...",
+    "success": true
+  },
+  {
+    "episode_id": "ffc2e6c8-f4ed-462a-95e9-d4ee3ac61c6a",
+    "timestamp": 1774415274.988517,
+    "input_query": "Health insurance",
+    "refined_prompt": "Health insurance",
+    "agent_used": "scheme",
+    "outcome": "Sorry, no information is currently available on this topic. Please visit myscheme.gov.in or contact your Panch...",
+    "success": true
+  },
+  {
+    "episode_id": "60082f31-492c-43cb-ae72-a9f906cbb4ce",
+    "timestamp": 1774415358.7531068,
+    "input_query": "I want an affordable health insurance for my father",
+    "refined_prompt": "I want an affordable health insurance for my father",
+    "agent_used": "scheme",
+    "outcome": "Sorry, no information is currently available on this topic. Please visit myscheme.gov.in or contact your Panch...",
+    "success": true
+  },
+  {
+    "episode_id": "4f2d88b1-69c6-422d-8308-bd9669e46f0e",
+    "timestamp": 1775696221.6432889,
+    "input_query": "I want to get better seeds for my paddy field how can i get it and is there any benefits",
+    "refined_prompt": "high quality paddy seeds for farming and their benefits",
+    "agent_used": "scheme",
+    "outcome": "To find high-quality paddy seeds for farming and their benefits, I recommend exploring the various government ...",
+    "success": true
+  },
+  {
+    "episode_id": "f093e84f-01ef-43ea-8cb0-479cefe8b69a",
+    "timestamp": 1775696304.305909,
+    "input_query": "okay can you search for such schemes",
+    "refined_prompt": "government schemes for paddy farming",
+    "agent_used": "scheme",
+    "outcome": "To find government schemes for paddy farming, I recommend exploring the various initiatives that support farme...",
+    "success": true
+  },
+  {
+    "episode_id": "be74a7a8-ac32-4b66-85da-dc524b479aed",
+    "timestamp": 1775696366.3664978,
+    "input_query": "how can i avail the benifict",
+    "refined_prompt": "benefits of government schemes for paddy farming",
+    "agent_used": "scheme",
+    "outcome": "To find the benefits of government schemes for paddy farming, I recommend exploring the various initiatives th...",
+    "success": true
+  },
+  {
+    "episode_id": "421e71da-bf69-4065-a429-8fd0e77e158c",
+    "timestamp": 1775728944.256482,
+    "input_query": "Hello i found out that kerala pension to my bank account is not reaching",
+    "refined_prompt": "Kerala pension payment issues to bank account",
+    "agent_used": "grievance",
+    "outcome": "I understand that you're facing issues with your pension payment to your bank account in Kerala. Don't worry, ...",
+    "success": true
+  }
+]
